@@ -10,11 +10,15 @@ else:
     print 'usage: %s <input> [encode_options] <output>' % sys.argv[0]
     sys.exit(1)
 
-analysis_cmd  = 'ffprobe -v error -of compact=p=0:nk=1 '
-analysis_cmd += '-show_entries frame_tags=lavfi.r128.I -f lavfi '
-analysis_cmd += "amovie='%s',ebur128=metadata=1" % ifile
+analysis_cmd = [
+    'ffprobe', '-v', 'error',
+    '-of', 'compact=p=0:nk=1',
+    '-show_entries', 'frame_tags=lavfi.r128.I',
+    '-f', 'lavfi',
+    "amovie='%s',ebur128=metadata=1" % ifile,
+]
 try:
-    probe_out = subprocess.check_output(analysis_cmd, shell=True)
+    probe_out = subprocess.check_output(analysis_cmd)
 except subprocess.CalledProcessError, e:
     sys.exit(e.returncode)
 loudness = ref = -23
